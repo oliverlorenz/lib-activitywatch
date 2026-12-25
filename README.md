@@ -1,13 +1,13 @@
-# <REPO_NAME>
+# lib-activitywatch
 
-a description
+TypeScript client for the [ActivityWatch](https://activitywatch.net/) REST API.
 
 ## Installation
 
-To install <REPO_NAME>, use npm:
+To install lib-activitywatch, use npm:
 
 ```bash
-npm install @oliverlorenz/<REPO_NAME>
+npm install @oliverlorenz/lib-activitywatch
 ```
 
 ## Usage
@@ -15,5 +15,5 @@ npm install @oliverlorenz/<REPO_NAME>
 This package is ESM-only. Use `import`, not `require`.
 
 ```typescript
-import {} from '@oliverlorenz/<REPO_NAME>';
+import {} from '@oliverlorenz/lib-activitywatch';
 ```

@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/<REPO_NAME>",
+  "name": "@oliverlorenz/lib-activitywatch",
   "version": "0.0.0-semantically-released",
   "type": "module",
   "types": "dist/index.d.ts",
@@ -11,10 +11,11 @@
   },
   "files": [
     "dist/",
-    "README.md"
+    "README.md",
+    "!dist/**/*.mocks.*",
+    "!dist/**/*.test.*"
   ],
   "scripts": {
-    "bootstrap": "scripts/init-from-template.sh",
     "build": "npm run clean && tsc",
     "check:all": "npm run git-hook:pre-push && npm run git-hook:pre-commit",
     "clean": "del-cli ./dist",
@@ -38,16 +39,21 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/<REPO_NAME>.git"
+    "url": "git+https://github.com/oliverlorenz/lib-activitywatch.git"
   },
-  "keywords": [],
+  "keywords": [
+    "activitywatch",
+    "time-tracking",
+    "api-client",
+    "typescript"
+  ],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/<REPO_NAME>/issues"
+    "url": "https://github.com/oliverlorenz/lib-activitywatch/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/<REPO_NAME>#readme",
-  "description": "",
+  "homepage": "https://github.com/oliverlorenz/lib-activitywatch#readme",
+  "description": "TypeScript client for the ActivityWatch REST API",
   "engines": {
     "node": ">=22.0.0"
   },

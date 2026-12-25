@@ -1,17 +1,6 @@
 # CLAUDE.md
 
-TypeScript library template. Published as `@oliverlorenz/<REPO_NAME>` to the GitHub npm registry.
-
-<!-- template-bootstrap:remove-start -->
-## Using this template
-
-This repo is a GitHub template. The `<REPO_NAME>` placeholders (in `package.json`, `package-lock.json`, `README.md`, `CLAUDE.md`, `.devcontainer/devcontainer.json`, `src/index.ts`) are replaced with the real repo name by `scripts/replace-template-placeholders.sh`. It also removes the template-only files (`template-smoke-test.yml`, `replace-template-placeholders.sh`, `init-from-template.sh`, `create-lib.sh`, `sync-template-issue.sh`), the `bootstrap` npm script, and the marked template-only blocks in `release.yml` and `CLAUDE.md`. This list lives only in that script.
-
-- **New library in one command**: `scripts/create-lib.sh <name> [--public]` creates the repo from the template (private by default), clones it, bootstraps it, pushes, and runs `scripts/setup-ruleset.sh` (for public repos it also enables secret scanning, push protection and private vulnerability reporting). Needs `gh` logged in.
-- **"Use this template" on GitHub**: clone the new repo and run `scripts/init-from-template.sh` (or `npm run bootstrap`), then push and run `scripts/setup-ruleset.sh`.
-
-There is deliberately no bootstrap workflow: `GITHUB_TOKEN` cannot push workflow file changes. `.github/workflows/template-smoke-test.yml` runs the replacement script on a copy of the template on every PR, then builds, lints and tests the result, and checks that no placeholder or template-only file is left.
-<!-- template-bootstrap:remove-end -->
+TypeScript client for the ActivityWatch REST API. Published as `@oliverlorenz/lib-activitywatch` to the GitHub npm registry.
 
 ## Commands
 
