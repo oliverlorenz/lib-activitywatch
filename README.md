@@ -124,6 +124,27 @@ const [events] = await client.queries.runQueryOrFail(
 
 The result is `unknown` unless you pass a type argument. It is returned as sent by the server: timestamps are strings. Errors in the query throw an `ActivityWatchApiError` with the server's message. Nothing is cached.
 
+### Export and import
+
+```typescript
+const backup = await client.transfer.exportAllOrFail();
+const one = await client.transfer.exportBucket('aw-watcher-window_myhost');
+
+await client.transfer.importBuckets(backup);
+```
+
+The data is the server's export format, unchanged. Importing into an existing bucket differs: `aw-server-rust` merges, `aw-server` (Python) answers with an error.
+
+### Settings
+
+```typescript
+await client.settings.setSetting('startOfDay', '04:00');
+const startOfDay = await client.settings.getSetting<string>('startOfDay');
+const all = await client.settings.getSettingsOrFail();
+```
+
+An unset key returns `undefined`. `aw-server` (Python) deletes a key if you set it to a falsy value (`false`, `0`, `''`).
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |
