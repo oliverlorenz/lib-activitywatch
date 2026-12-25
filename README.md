@@ -21,6 +21,24 @@ const client = ActivityWatchClient.createInstance();
 const info = await client.serverInfo.getInfoOrFail();
 ```
 
+### Buckets
+
+```typescript
+const buckets = await client.buckets.getBucketsOrFail();
+const bucket = await client.buckets.getBucket('aw-watcher-window_myhost');
+
+const { alreadyExisted } = await client.buckets.ensureBucket('aw-watcher-test_myhost', {
+  client: 'aw-watcher-test',
+  type: 'currentwindow',
+  hostname: 'myhost',
+});
+
+// deletes the bucket including all its events
+await client.buckets.deleteBucketOrFail('aw-watcher-test_myhost');
+```
+
+Bucket types are free strings. `lastUpdated` is not reported by every server and endpoint. Timestamps without a UTC offset are read as UTC.
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |

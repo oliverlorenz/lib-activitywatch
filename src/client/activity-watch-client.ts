@@ -1,3 +1,4 @@
+import { BucketService } from '../bucket/index.js';
 import { HttpService, type HttpOptions } from '../http/index.js';
 import { ServerInfoService } from '../server-info/index.js';
 
@@ -7,8 +8,10 @@ export class ActivityWatchClient {
   }
 
   constructor(http: HttpService) {
+    this.buckets = BucketService.createInstance(http);
     this.serverInfo = ServerInfoService.createInstance(http);
   }
 
+  public readonly buckets: BucketService;
   public readonly serverInfo: ServerInfoService;
 }
