@@ -1,6 +1,6 @@
 # lib-activitywatch
 
-a description
+TypeScript client for the [ActivityWatch](https://activitywatch.net/) REST API.
 
 ## Installation
 

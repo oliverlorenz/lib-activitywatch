@@ -11,7 +11,9 @@
   },
   "files": [
     "dist/",
-    "README.md"
+    "README.md",
+    "!dist/**/*.mocks.*",
+    "!dist/**/*.test.*"
   ],
   "scripts": {
     "build": "npm run clean && tsc",
@@ -39,14 +41,19 @@
     "type": "git",
     "url": "git+https://github.com/oliverlorenz/lib-activitywatch.git"
   },
-  "keywords": [],
+  "keywords": [
+    "activitywatch",
+    "time-tracking",
+    "api-client",
+    "typescript"
+  ],
   "author": "",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/oliverlorenz/lib-activitywatch/issues"
   },
   "homepage": "https://github.com/oliverlorenz/lib-activitywatch#readme",
-  "description": "",
+  "description": "TypeScript client for the ActivityWatch REST API",
   "engines": {
     "node": ">=22.0.0"
   },

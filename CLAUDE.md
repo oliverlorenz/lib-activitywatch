@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-TypeScript library template. Published as `@oliverlorenz/lib-activitywatch` to the GitHub npm registry.
+TypeScript client for the ActivityWatch REST API. Published as `@oliverlorenz/lib-activitywatch` to the GitHub npm registry.
 
 ## Commands
 
