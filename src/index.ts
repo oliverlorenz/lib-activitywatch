@@ -6,3 +6,4 @@ export * from './event/index.js';
 export * from './query/index.js';
 export * from './settings/index.js';
 export * from './transfer/index.js';
+export * from './activity/index.js';

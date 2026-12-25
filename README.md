@@ -145,6 +145,18 @@ const all = await client.settings.getSettingsOrFail();
 
 An unset key returns `undefined`. `aw-server` (Python) deletes a key if you set it to a falsy value (`false`, `0`, `''`).
 
+### Active time per app
+
+Time per application while the user was not AFK, longest first, one list per time period. `duration` is in seconds.
+
+```typescript
+const [today] = await client.activity.getActiveTimeByAppOrFail({
+  windowBucketId: 'aw-watcher-window_myhost',
+  afkBucketId: 'aw-watcher-afk_myhost',
+  timeperiods: [{ start: new Date('2026-01-01'), end: new Date('2026-01-02') }],
+});
+```
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |
