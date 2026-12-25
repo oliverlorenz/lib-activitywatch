@@ -7,6 +7,16 @@ export type Event<TData extends object = EventData> = {
   data: TData;
 };
 
+export type NewEvent<TData extends object = EventData> = {
+  timestamp: Date;
+  duration?: number;
+  data: TData;
+};
+
+export type HeartbeatOptions = {
+  pulsetime: number;
+};
+
 export type RawEvent = {
   id?: number | null;
   timestamp: string;

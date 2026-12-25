@@ -7,5 +7,7 @@ export type {
   EventData,
   EventRange,
   GetEventsOptions,
+  HeartbeatOptions,
+  NewEvent,
   WebTabData,
 } from './event.types.js';
