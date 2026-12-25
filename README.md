@@ -39,6 +39,22 @@ await client.buckets.deleteBucketOrFail('aw-watcher-test_myhost');
 
 Bucket types are free strings. `lastUpdated` is not reported by every server and endpoint. Timestamps without a UTC offset are read as UTC.
 
+### Reading events
+
+```typescript
+import type { CurrentWindowData } from '@oliverlorenz/lib-activitywatch';
+
+const events = await client.events.getEventsOrFail<CurrentWindowData>(
+  'aw-watcher-window_myhost',
+  { start: new Date('2026-01-01'), end: new Date('2026-01-02'), limit: 100 }
+); // newest first
+
+const event = await client.events.getEvent('aw-watcher-window_myhost', 42);
+const count = await client.events.countEventsOrFail('aw-watcher-window_myhost');
+```
+
+`duration` is in seconds. The content of `data` is passed through unchanged and not validated: the type argument is an assumption you make about the bucket. Data types are provided for `currentwindow` (`CurrentWindowData`), `afkstatus` (`AfkStatusData`), `web.tab.current` (`WebTabData`) and `app.editor.activity` (`EditorActivityData`).
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |
