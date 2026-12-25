@@ -1,6 +1,9 @@
-// Placeholder entry point for the @oliverlorenz/<REPO_NAME> template.
-// Delete this once real source files exist — it only exists so the build,
-// lint, and test tooling have something to run against.
-export function placeholder(): string {
-  return 'replace-me';
-}
+export * from './client/index.js';
+export * from './http/index.js';
+export * from './server-info/index.js';
+export * from './bucket/index.js';
+export * from './event/index.js';
+export * from './query/index.js';
+export * from './settings/index.js';
+export * from './transfer/index.js';
+export * from './activity/index.js';
