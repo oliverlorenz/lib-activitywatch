@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/<REPO_NAME>",
+  "name": "@oliverlorenz/lib-activitywatch",
   "version": "0.0.0-semantically-released",
   "type": "module",
   "types": "dist/index.d.ts",
@@ -14,7 +14,6 @@
     "README.md"
   ],
   "scripts": {
-    "bootstrap": "scripts/init-from-template.sh",
     "build": "npm run clean && tsc",
     "check:all": "npm run git-hook:pre-push && npm run git-hook:pre-commit",
     "clean": "del-cli ./dist",
@@ -38,15 +37,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/<REPO_NAME>.git"
+    "url": "git+https://github.com/oliverlorenz/lib-activitywatch.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/<REPO_NAME>/issues"
+    "url": "https://github.com/oliverlorenz/lib-activitywatch/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/<REPO_NAME>#readme",
+  "homepage": "https://github.com/oliverlorenz/lib-activitywatch#readme",
   "description": "",
   "engines": {
     "node": ">=22.0.0"
