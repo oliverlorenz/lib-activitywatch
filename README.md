@@ -111,6 +111,19 @@ for (;;) {
 }
 ```
 
+### Queries
+
+Runs [ActivityWatch queries](https://docs.activitywatch.net/en/latest/examples/working-with-data.html). The result has one entry per time period.
+
+```typescript
+const [events] = await client.queries.runQueryOrFail(
+  [{ start: new Date('2026-01-01'), end: new Date('2026-01-02') }],
+  ['events = query_bucket("aw-watcher-window_myhost");', 'RETURN = events;']
+);
+```
+
+The result is `unknown` unless you pass a type argument. It is returned as sent by the server: timestamps are strings. Errors in the query throw an `ActivityWatchApiError` with the server's message. Nothing is cached.
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |
