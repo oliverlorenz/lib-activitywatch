@@ -55,6 +55,62 @@ const count = await client.events.countEventsOrFail('aw-watcher-window_myhost');
 
 `duration` is in seconds. The content of `data` is passed through unchanged and not validated: the type argument is an assumption you make about the bucket. Data types are provided for `currentwindow` (`CurrentWindowData`), `afkstatus` (`AfkStatusData`), `web.tab.current` (`WebTabData`) and `app.editor.activity` (`EditorActivityData`).
 
+### Writing events
+
+```typescript
+const bucketId = 'aw-watcher-test_myhost';
+
+await client.events.insertEventsOrFail(bucketId, [
+  { timestamp: new Date(), duration: 60, data: { app: 'editor', title: 'notes' } },
+]);
+await client.events.replaceEventsOrFail(bucketId, [
+  { id: 1, timestamp: new Date(), data: { app: 'editor', title: 'other' } },
+]);
+
+await client.events.deleteEventOrFail(bucketId, 1);
+const deleted = await client.events.deleteEventsOrFail(bucketId, [2, 3]);
+```
+
+Deleting an event that does not exist is not an error. `deleteEvents` accepts at most 10,000 ids and needs a server that supports bulk deletion; on older servers it returns `undefined` or throws.
+
+### Writing a watcher
+
+A watcher sends its current state as heartbeats. The server merges heartbeats with identical `data` into one event if they are at most `pulsetime` seconds apart. Await each heartbeat before sending the next one, the library has no queue.
+
+```typescript
+import { setTimeout as sleep } from 'node:timers/promises';
+import {
+  ActivityWatchClient,
+  ActivityWatchConnectionError,
+} from '@oliverlorenz/lib-activitywatch';
+
+const client = ActivityWatchClient.createInstance();
+const bucketId = 'aw-watcher-test_myhost';
+let bucketExists = false;
+
+for (;;) {
+  try {
+    if (!bucketExists) {
+      await client.buckets.ensureBucket(bucketId, {
+        client: 'aw-watcher-test',
+        type: 'currentwindow',
+        hostname: 'myhost',
+      });
+      bucketExists = true;
+    }
+    await client.events.heartbeatOrFail(
+      bucketId,
+      { timestamp: new Date(), data: { app: 'editor', title: 'notes' } },
+      { pulsetime: 15 }
+    );
+  } catch (error) {
+    // the server is not running: try again later
+    if (!(error instanceof ActivityWatchConnectionError)) throw error;
+  }
+  await sleep(10_000);
+}
+```
+
 ### Configuration
 
 | Option    | Default                 | Description                                      |
