@@ -1,4 +1,5 @@
 import type { HttpService } from '../http/index.js';
+import { encodePathSegment } from '../path/index.js';
 
 export class SettingsService {
   public static createInstance(http: HttpService): SettingsService {
@@ -34,6 +35,6 @@ export class SettingsService {
   }
 
   private buildPath(key: string): string {
-    return `/settings/${encodeURIComponent(key)}`;
+    return `/settings/${encodePathSegment(key, 'Setting key')}`;
   }
 }

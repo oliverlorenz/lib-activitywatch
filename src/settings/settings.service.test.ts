@@ -10,6 +10,13 @@ describe('SettingsService', () => {
     mockReset(mockHttpService);
   });
 
+  it.each(['.', '..'])('rejects setting key %s before reading or writing', async (key) => {
+    await expect(service.getSettingOrFail(key)).rejects.toThrow('Setting key');
+    await expect(service.setSetting(key, true)).rejects.toThrow('Setting key');
+    expect(mockHttpService.findResource).not.toHaveBeenCalled();
+    expect(mockHttpService.send).not.toHaveBeenCalled();
+  });
+
   it('gets all settings and one setting', async () => {
     mockHttpService.findResource.mockResolvedValue({ a: 1 });
 

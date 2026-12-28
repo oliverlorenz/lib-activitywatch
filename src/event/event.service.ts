@@ -1,4 +1,5 @@
 import type { HttpService } from '../http/index.js';
+import { encodePathSegment } from '../path/index.js';
 import { EventMapper } from './event.mapper.js';
 import type {
   Event,
@@ -118,7 +119,7 @@ export class EventService {
   ): Promise<Event<TData> | undefined> {
     const response = await this.http.send({
       method: 'POST',
-      path: `/buckets/${encodeURIComponent(bucketId)}/heartbeat`,
+      path: `/buckets/${encodePathSegment(bucketId, 'Bucket id')}/heartbeat`,
       query: { pulsetime: options.pulsetime },
       body: this.toRequestBody(event),
       acceptedStatuses: [NOT_FOUND],
@@ -186,6 +187,6 @@ export class EventService {
   }
 
   private buildPath(bucketId: string): string {
-    return `/buckets/${encodeURIComponent(bucketId)}/events`;
+    return `/buckets/${encodePathSegment(bucketId, 'Bucket id')}/events`;
   }
 }

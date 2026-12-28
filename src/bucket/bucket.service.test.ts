@@ -11,6 +11,18 @@ describe('BucketService', () => {
     mockReset(mockHttpService);
   });
 
+  it.each(['.', '..'])('rejects bucket id %s before reading or deleting', async (id) => {
+    await expect(service.getBucket(id)).rejects.toThrow('Bucket id');
+    await expect(service.deleteBucketOrFail(id)).rejects.toThrow('Bucket id');
+    expect(mockHttpService.findResource).not.toHaveBeenCalled();
+    expect(mockHttpService.send).not.toHaveBeenCalled();
+  });
+
+  it('preserves dots within a bucket id', async () => {
+    await service.getBucket('host.local');
+    expect(mockHttpService.findResource).toHaveBeenCalledWith('/buckets/host.local');
+  });
+
   it('returns all buckets as a list', async () => {
     mockHttpService.findResource.mockResolvedValue({ a: mockRawBucket });
 

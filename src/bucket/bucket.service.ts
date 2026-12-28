@@ -1,4 +1,5 @@
 import type { HttpService } from '../http/index.js';
+import { encodePathSegment } from '../path/index.js';
 import { BucketMapper } from './bucket.mapper.js';
 import type { Bucket, EnsureBucketResult, NewBucket, RawBucket } from './bucket.types.js';
 
@@ -64,6 +65,6 @@ export class BucketService {
   }
 
   private buildPath(bucketId: string): string {
-    return `/buckets/${encodeURIComponent(bucketId)}`;
+    return `/buckets/${encodePathSegment(bucketId, 'Bucket id')}`;
   }
 }
