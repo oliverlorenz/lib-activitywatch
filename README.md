@@ -21,6 +21,8 @@ const client = ActivityWatchClient.createInstance();
 const info = await client.serverInfo.getInfoOrFail();
 ```
 
+Methods that use a bucket ID or setting key in a URL reject `.` and `..` before sending a request. Dots within a name such as `host.local` are valid.
+
 ### Buckets
 
 ```typescript

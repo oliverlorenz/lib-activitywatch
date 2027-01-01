@@ -11,6 +11,12 @@ describe('TransferService', () => {
     mockReset(mockHttpService);
   });
 
+  it.each(['.', '..'])('rejects bucket id %s before exporting', async (id) => {
+    await expect(service.exportBucket(id)).rejects.toThrow('Bucket id');
+    await expect(service.exportBucketOrFail(id)).rejects.toThrow('Bucket id');
+    expect(mockHttpService.findResource).not.toHaveBeenCalled();
+  });
+
   it('exports one bucket and all buckets', async () => {
     mockHttpService.findResource.mockResolvedValue(data);
 

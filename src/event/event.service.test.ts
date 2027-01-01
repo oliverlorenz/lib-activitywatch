@@ -78,6 +78,15 @@ describe('EventService writing', () => {
     );
   });
 
+  it.each(['.', '..'])('rejects bucket id %s for events and heartbeats', async (id) => {
+    await expect(service.getEvents(id)).rejects.toThrow('Bucket id');
+    await expect(service.heartbeatOrFail(id, event, { pulsetime: 60 })).rejects.toThrow(
+      'Bucket id',
+    );
+    expect(mockHttpService.findResource).not.toHaveBeenCalled();
+    expect(mockHttpService.send).not.toHaveBeenCalled();
+  });
+
   it('sends a heartbeat with its pulsetime', async () => {
     answer(200, mockRawEvent);
 
